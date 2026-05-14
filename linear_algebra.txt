@@ -1,0 +1,598 @@
+Linear Algebra is one of the most important mathematics topics in Machine Learning. Almost every ML algorithm uses vectors, matrices, and matrix operations. I’ll explain it step-by-step with examples + Python implementation in English + Marathi so it helps in study and ML practice.
+1️⃣ What is Linear Algebra?
+English
+Linear Algebra is a branch of mathematics that studies vectors, matrices, and linear equations.
+It helps computers represent and manipulate data efficiently in Machine Learning.
+Marathi
+Linear Algebra म्हणजे गणिताचा असा भाग जो vectors, matrices आणि linear equations चा अभ्यास करतो.
+Machine Learning मध्ये data represent आणि process करण्यासाठी Linear Algebra वापरले जाते.
+2️⃣ Why Linear Algebra is Important in Machine Learning
+English
+Linear Algebra is used in:
+Data representation
+Neural networks
+Image processing
+Dimensionality reduction
+Optimization algorithms
+Marathi
+Linear Algebra खालील ठिकाणी वापरले जाते:
+Data representation
+Neural networks
+Image processing
+Dimensionality reduction
+Optimization algorithms
+Example:
+Text
+Copy code
+Dataset → Matrix
+Features → Vector
+Model parameters → Matrix
+3️⃣ Scalars
+English
+A scalar is a single number.
+Example:
+Copy code
+
+5
+10
+-3
+Marathi
+Scalar म्हणजे एकच संख्या.
+उदाहरण:
+Copy code
+
+5
+10
+-3
+Python Example
+Python
+Copy code
+a = 5
+b = 10
+
+print(a + b)
+Output:
+Copy code
+
+15
+4️⃣ Vectors
+English
+A vector is a list of numbers arranged in order.
+Example:
+Copy code
+
+[2,4,6]
+In ML:
+Each vector represents features of data.
+Example:
+Copy code
+
+[Age, Salary, Experience]
+Marathi
+Vector म्हणजे संख्यांची ordered list.
+उदाहरण:
+Copy code
+
+[2,4,6]
+ML मध्ये vector features represent करतो.
+Example:
+Copy code
+
+[वय, पगार, अनुभव]
+Python Implementation
+Python
+Copy code
+import numpy as np
+
+vector = np.array([2,4,6])
+
+print(vector)
+Output
+Copy code
+
+[2 4 6]
+5️⃣ Matrices
+English
+A matrix is a rectangular array of numbers.
+Example:
+Copy code
+
+[1 2 3
+ 4 5 6
+ 7 8 9]
+In Machine Learning:
+Dataset = Matrix
+Example dataset:
+Age
+Salary
+Experience
+25
+40000
+2
+30
+60000
+5
+Matrix form:
+Copy code
+
+[[25,40000,2],
+ [30,60000,5]]
+Marathi
+Matrix म्हणजे संख्यांची rectangular table.
+Machine Learning मध्ये dataset matrix मध्ये store केला जातो.
+Python Example
+Python
+Copy code
+matrix = np.array([[1,2,3],
+                   [4,5,6]])
+
+print(matrix)
+Output
+Copy code
+
+[[1 2 3]
+ [4 5 6]]
+6️⃣ Matrix Addition
+English
+Two matrices can be added if they have same size.
+Example
+Copy code
+
+A = [1 2]
+    [3 4]
+
+B = [5 6]
+    [7 8]
+Addition:
+Copy code
+
+A + B =
+[6 8
+10 12]
+Marathi
+दोन matrices same size असतील तर addition करता येते.
+Python Code
+Python
+Copy code
+A = np.array([[1,2],[3,4]])
+B = np.array([[5,6],[7,8]])
+
+print(A+B)
+7️⃣ Matrix Multiplication
+English
+Matrix multiplication combines rows and columns.
+Example
+Copy code
+
+A = [1 2
+     3 4]
+
+B = [5 6
+     7 8]
+Result:
+Copy code
+
+[19 22
+ 43 50]
+Marathi
+Matrix multiplication मध्ये row आणि column multiply होतात.
+Python Code
+Python
+Copy code
+A = np.array([[1,2],[3,4]])
+B = np.array([[5,6],[7,8]])
+
+print(np.dot(A,B))
+8️⃣ Transpose of Matrix
+English
+Transpose converts rows into columns.
+Example
+Copy code
+
+A =
+[1 2 3
+ 4 5 6]
+
+Aᵀ =
+[1 4
+ 2 5
+ 3 6]
+Marathi
+Transpose मध्ये rows columns मध्ये बदलतात.
+Python Code
+Python
+Copy code
+A = np.array([[1,2,3],[4,5,6]])
+
+print(A.T)
+9️⃣ Dot Product
+English
+Dot product multiplies two vectors.
+Example
+Copy code
+
+A = [1,2,3]
+B = [4,5,6]
+
+Dot Product =
+1×4 + 2×5 + 3×6 = 32
+Marathi
+Dot product म्हणजे दोन vectors चा multiplication sum.
+Python Code
+Python
+Copy code
+A = np.array([1,2,3])
+B = np.array([4,5,6])
+
+print(np.dot(A,B))
+🔟 Identity Matrix
+English
+An identity matrix has 1s on the diagonal and 0 elsewhere.
+Example
+Copy code
+
+[1 0 0
+ 0 1 0
+ 0 0 1]
+Marathi
+Identity matrix मध्ये diagonal वर 1 आणि बाकी ठिकाणी 0 असतात.
+Python Example
+Python
+Copy code
+print(np.eye(3))
+1️⃣1️⃣ Linear Algebra in Machine Learning Algorithms
+Linear Algebra is used in:
+ML Algorithm
+Linear Algebra Concept
+Linear Regression
+Matrix multiplication
+Neural Networks
+Vector operations
+PCA
+Eigenvectors
+SVM
+Vector space
+1️⃣2️⃣ Example: Linear Regression Using Linear Algebra
+Python
+Copy code
+import numpy as np
+
+X = np.array([[1,2],
+              [2,3],
+              [3,4]])
+
+y = np.array([3,5,7])
+
+X_transpose = X.T
+
+result = np.dot(X_transpose,X)
+
+print(result)
+This shows how ML algorithms use matrix multiplication.
+1️⃣3️⃣ Advantages of Linear Algebra in ML
+English
+Handles large datasets
+Efficient computation
+Easy data representation
+Marathi
+मोठा dataset handle करता येतो
+computation fast होते
+data represent करणे सोपे होते
+1️⃣4️⃣ Real Examples in Machine Learning
+1️⃣ Image pixels → matrix
+2️⃣ Neural network weights → matrices
+3️⃣ Recommendation systems → vectors
+4️⃣ PCA → eigenvectors
+5️⃣ Text data → vector embeddings
+Marathi Short Summary
+Linear Algebra हा Machine Learning साठी खूप महत्वाचा mathematics भाग आहे.
+तो vectors, matrices आणि operations वापरून data represent आणि process करतो.
+उदाहरणे:
+Dataset → Matrix
+Features → Vector
+Model weights → Matrix
+
+
+_____________________________________________________________________________________________________________________________
+
+
+Linear Algebra Code
+Python
+Copy code
+import numpy as np
+English
+This line imports the NumPy library.
+NumPy is used for numerical and mathematical operations like vectors, matrices, and calculations in Machine Learning.
+Marathi
+ही ओळ NumPy library import करते.
+NumPy library numbers, vectors, matrices आणि mathematical calculations करण्यासाठी वापरली जाते.
+Python
+Copy code
+# Create vectors
+English
+This is a comment line.
+Comments are used to explain the code, and Python does not execute comments.
+Marathi
+ही comment line आहे.
+Comments code समजण्यासाठी लिहिले जातात आणि Python त्यांना execute करत नाही.
+Python
+Copy code
+A = np.array([1,2,3])
+English
+This line creates a vector named A.
+Vector A contains three numbers:
+Copy code
+
+[1,2,3]
+It is stored using NumPy array.
+Marathi
+ही ओळ A नावाचा vector तयार करते.
+Vector A मध्ये तीन numbers आहेत:
+Copy code
+
+[1,2,3]
+हा NumPy array मध्ये store केला आहे.
+Python
+Copy code
+B = np.array([4,5,6])
+English
+This line creates another vector named B.
+Vector B:
+Copy code
+
+[4,5,6]
+Marathi
+ही ओळ B नावाचा दुसरा vector तयार करते.
+Vector B:
+Copy code
+
+[4,5,6]
+Python
+Copy code
+# Create matrices
+English
+This comment indicates that matrix creation starts here.
+Marathi
+हा comment सांगतो की इथून matrices तयार केल्या जात आहेत.
+Python
+Copy code
+M1 = np.array([[1,2],
+               [3,4]])
+English
+This line creates Matrix M1.
+Matrix form:
+Copy code
+
+[1 2
+ 3 4]
+This matrix has:
+2 rows
+2 columns
+Marathi
+ही ओळ M1 नावाची matrix तयार करते.
+Matrix:
+Copy code
+
+[1 2
+ 3 4]
+यामध्ये:
+2 rows
+2 columns आहेत.
+Python
+Copy code
+M2 = np.array([[5,6],
+               [7,8]])
+English
+This line creates another matrix called M2.
+Matrix form:
+Copy code
+
+[5 6
+ 7 8]
+Marathi
+ही ओळ M2 नावाची दुसरी matrix तयार करते.
+Matrix:
+Copy code
+
+[5 6
+ 7 8]
+Python
+Copy code
+# Vector addition
+English
+This comment indicates that vector addition operation starts here.
+Marathi
+हा comment सांगतो की vector addition operation इथून सुरू होते.
+Python
+Copy code
+vector_add = A + B
+English
+This line adds two vectors.
+Calculation:
+Copy code
+
+A = [1,2,3]
+B = [4,5,6]
+
+A + B =
+[5,7,9]
+Marathi
+ही ओळ दोन vectors add करते.
+Calculation:
+Copy code
+
+A = [1,2,3]
+B = [4,5,6]
+
+A + B =
+[5,7,9]
+Python
+Copy code
+# Dot product
+English
+This comment indicates dot product calculation.
+Marathi
+हा comment dot product calculation दाखवतो.
+Python
+Copy code
+dot_product = np.dot(A,B)
+English
+This line calculates the dot product of vectors A and B.
+Formula:
+Copy code
+
+1×4 + 2×5 + 3×6
+= 4 + 10 + 18
+= 32
+Marathi
+ही ओळ A आणि B vectors चा dot product काढते.
+Formula:
+Copy code
+
+1×4 + 2×5 + 3×6
+= 32
+Python
+Copy code
+# Matrix addition
+English
+This comment indicates matrix addition operation.
+Marathi
+हा comment matrix addition operation दाखवतो.
+Python
+Copy code
+matrix_add = M1 + M2
+English
+This line adds two matrices M1 and M2.
+Example:
+Copy code
+
+[1 2] + [5 6]
+[3 4]   [7 8]
+
+= [6 8
+   10 12]
+Marathi
+ही ओळ M1 आणि M2 matrices add करते.
+उदाहरण:
+Copy code
+
+[1 2] + [5 6]
+[3 4]   [7 8]
+
+= [6 8
+   10 12]
+Python
+Copy code
+# Matrix multiplication
+English
+This comment indicates matrix multiplication.
+Marathi
+हा comment matrix multiplication दाखवतो.
+Python
+Copy code
+matrix_mul = np.dot(M1,M2)
+English
+This line multiplies matrix M1 and M2.
+Result:
+Copy code
+
+[19 22
+ 43 50]
+Marathi
+ही ओळ M1 आणि M2 matrices multiply करते.
+Result:
+Copy code
+
+[19 22
+ 43 50]
+Python
+Copy code
+# Transpose of matrix
+English
+This comment indicates transpose operation.
+Marathi
+हा comment transpose operation दाखवतो.
+Python
+Copy code
+transpose_matrix = M1.T
+English
+This line finds the transpose of matrix M1.
+Transpose means rows become columns.
+Example:
+Copy code
+
+M1 =
+[1 2
+ 3 4]
+
+Transpose =
+[1 3
+ 2 4]
+Marathi
+ही ओळ M1 matrix चा transpose काढते.
+Transpose म्हणजे rows columns मध्ये बदलतात.
+उदाहरण:
+Copy code
+
+M1 =
+[1 2
+ 3 4]
+
+Transpose =
+[1 3
+ 2 4]
+Python
+Copy code
+print("Vector Addition:", vector_add)
+English
+This line prints the result of vector addition.
+Marathi
+ही ओळ vector addition चा result print करते.
+Python
+Copy code
+print("Dot Product:", dot_product)
+English
+This prints the dot product result.
+Marathi
+ही ओळ dot product चा result print करते.
+Python
+Copy code
+print("Matrix Addition:\n", matrix_add)
+English
+This prints the matrix addition result.
+\n creates a new line for better formatting.
+Marathi
+ही ओळ matrix addition चा result print करते.
+\n म्हणजे नवीन line मध्ये result दाखवतो.
+Python
+Copy code
+print("Matrix Multiplication:\n", matrix_mul)
+English
+This prints the matrix multiplication result.
+Marathi
+ही ओळ matrix multiplication चा result print करते.
+Python
+Copy code
+print("Transpose Matrix:\n", transpose_matrix)
+English
+This prints the transpose matrix.
+Marathi
+ही ओळ transpose matrix print करते.
+Final Output Example
+Copy code
+
+Vector Addition: [5 7 9]
+Dot Product: 32
+
+Matrix Addition:
+[[ 6  8]
+ [10 12]]
+
+Matrix Multiplication:
+[[19 22]
+ [43 50]]
+
+Transpose Matrix:
+[[1 3]
+ [2 4]]
+✅ Since you are making Machine Learning notes, I can also give you one small Linear Algebra ML mini-project code (very useful for viva and seminar). It shows how linear algebra is used inside ML models.

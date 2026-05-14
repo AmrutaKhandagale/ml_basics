@@ -1,0 +1,401 @@
+1️⃣ What is Unsupervised Learning? 📊
+Unsupervised Learning is a type of Machine Learning where the model learns from data without labeled outputs.
+English Definition
+Unsupervised learning is a machine learning technique where the algorithm finds hidden patterns or structures in data without knowing the correct output.
+Marathi Meaning
+Unsupervised Learning म्हणजे असा Machine Learning प्रकार ज्यामध्ये data ला labels नसतात, आणि model स्वतः data मधील patterns किंवा groups शोधतो.
+2️⃣ Simple Idea
+Supervised Learning:
+Text
+Copy code
+Input → Known Output
+Unsupervised Learning:
+Text
+Copy code
+Input → Algorithm → Find Pattern
+Example dataset:
+Age
+Salary
+20
+20000
+22
+22000
+45
+80000
+50
+90000
+Model automatically finds groups (clusters).
+3️⃣ Types of Unsupervised Learning
+There are mainly two types.
+1️⃣ Clustering
+Clustering means grouping similar data together.
+Example:
+Customer
+Age
+Salary
+A
+22
+20000
+B
+25
+25000
+C
+50
+90000
+Model groups them into:
+Young customers
+Rich customers
+Popular Clustering Algorithms
+K-Means
+Hierarchical Clustering
+DBSCAN
+2️⃣ Association
+Association finds relationships between items.
+Example:
+In supermarket:
+Copy code
+
+People who buy Bread → also buy Butter
+This is called Market Basket Analysis.
+Popular algorithms:
+Apriori Algorithm
+Eclat Algorithm
+4️⃣ Real Life Examples of Unsupervised Learning 🌍
+1️⃣ Customer Segmentation
+Companies group customers based on behavior.
+Example:
+High spenders
+Medium spenders
+Low spenders
+2️⃣ Recommendation System
+Used by:
+Netflix
+Amazon
+YouTube
+Example:
+Copy code
+
+Users who watch action movies → recommended similar movies
+3️⃣ Market Basket Analysis
+Supermarkets analyze shopping patterns.
+Example:
+Copy code
+
+Milk → Bread → Butter
+4️⃣ Fraud Detection
+Banks detect unusual transaction patterns.
+5️⃣ Image Segmentation
+Used in:
+Medical imaging
+Self-driving cars
+5️⃣ Workflow of Unsupervised Learning
+Typical steps:
+Copy code
+
+1 Data Collection
+2 Data Cleaning
+3 Feature Selection
+4 Choose Algorithm
+5 Train Model
+6 Pattern Discovery
+7 Visualization
+6️⃣ Example Dataset
+Customer dataset:
+Customer
+Age
+Salary
+1
+20
+20000
+2
+22
+25000
+3
+50
+90000
+4
+48
+85000
+Goal:
+Group similar customers.
+7️⃣ Implementation Example (K-Means Clustering)
+Step 1 Import Libraries
+Python
+Copy code
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+Step 2 Create Dataset
+Python
+Copy code
+X = np.array([
+[20,20000],
+[22,25000],
+[25,27000],
+[45,80000],
+[50,90000],
+[48,85000]
+])
+Here:
+Copy code
+
+Age, Salary
+Step 3 Create Model
+Python
+Copy code
+model = KMeans(n_clusters=2)
+This means we want 2 clusters.
+Step 4 Train Model
+Python
+Copy code
+model.fit(X)
+The algorithm learns patterns in data.
+Step 5 Predict Clusters
+Python
+Copy code
+labels = model.predict(X)
+
+print(labels)
+Example output:
+Copy code
+
+[0 0 0 1 1 1]
+Meaning:
+Cluster 0 → young customers
+Cluster 1 → rich customers
+8️⃣ Visualization Code
+Python
+Copy code
+plt.scatter(X[:,0],X[:,1],c=labels)
+plt.xlabel("Age")
+plt.ylabel("Salary")
+plt.title("Customer Clustering")
+plt.show()
+This graph shows clusters visually.
+9️⃣ Another Example (Anomaly Detection)
+Dataset:
+Copy code
+
+Transaction amount
+Normal transactions:
+Copy code
+
+100
+200
+150
+300
+Abnormal transaction:
+Copy code
+
+10000
+Unsupervised model detects it as anomaly.
+🔟 Advantages of Unsupervised Learning
+✅ Works without labeled data
+✅ Finds hidden patterns
+✅ Useful for big datasets
+✅ Automatic grouping
+1️⃣1️⃣ Disadvantages
+❌ Hard to evaluate accuracy
+❌ Results sometimes unclear
+❌ Requires good data preprocessing
+1️⃣2️⃣ Popular Unsupervised Algorithms
+1️⃣ K-Means Clustering
+2️⃣ Hierarchical Clustering
+3️⃣ DBSCAN
+4️⃣ PCA (Principal Component Analysis)
+5️⃣ Apriori Algorithm
+1️⃣3️⃣ Best Unsupervised ML Projects (for Seminar)
+Since you mentioned ML project earlier, these are good ideas:
+1️⃣ Customer Segmentation
+2️⃣ Market Basket Analysis
+3️⃣ Movie Recommendation System
+4️⃣ News Article Clustering
+5️⃣ Image Segmentation
+6️⃣ Fraud Detection System
+7️⃣ Social Network Analysis
+1️⃣4️⃣ Supervised vs Unsupervised Learning
+Feature
+Supervised
+Unsupervised
+Labels
+Yes
+No
+Goal
+Predict output
+Find patterns
+Example
+Spam detection
+Customer clustering
+Algorithms
+Regression, SVM
+K-Means, PCA
+Marathi Short Summary
+Unsupervised Learning म्हणजे असा Machine Learning प्रकार ज्यामध्ये dataset मध्ये labels नसतात. Model स्वतः data मधील patterns, groups किंवा relationships शोधतो.
+उदाहरणे:
+Customer segmentation
+Market basket analysis
+Recommendation systems
+
+____________________________________________________________________________________________________________________________
+
+Unsupervised Learning Example (K-Means Clustering)
+Python
+Copy code
+from sklearn.cluster import KMeans
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Example dataset
+X = np.array([[20,20000],
+              [22,22000],
+              [25,25000],
+              [45,80000],
+              [50,90000],
+              [48,85000]])
+
+# Create model
+model = KMeans(n_clusters=2)
+
+# Train model
+model.fit(X)
+
+# Predict cluster
+labels = model.predict(X)
+
+print("Clusters:", labels)
+
+# Visualization
+plt.scatter(X[:,0], X[:,1], c=labels)
+plt.xlabel("Age")
+plt.ylabel("Salary")
+plt.title("Customer Clustering")
+plt.show()
+Step-by-Step Explanation (English + Marathi)
+1️⃣ Import Libraries
+Python
+Copy code
+from sklearn.cluster import KMeans
+import numpy as np
+import matplotlib.pyplot as plt
+English
+These lines import libraries required for Unsupervised Learning.
+KMeans → clustering algorithm
+NumPy → numerical data handling
+Matplotlib → visualization (graphs)
+Marathi
+या ओळींमध्ये Unsupervised Learning साठी लागणाऱ्या libraries import केल्या आहेत.
+KMeans → clustering algorithm
+NumPy → numerical data handle करण्यासाठी
+Matplotlib → graph तयार करण्यासाठी
+2️⃣ Create Dataset
+Python
+Copy code
+X = np.array([[20,20000],
+              [22,22000],
+              [25,25000],
+              [45,80000],
+              [50,90000],
+              [48,85000]])
+English
+This dataset contains customer information:
+Age
+Salary
+There are no labels in unsupervised learning.
+Marathi
+हा dataset customer information दाखवतो.
+Age (वय)
+Salary (पगार)
+Unsupervised learning मध्ये labels नसतात.
+3️⃣ Create Model
+Python
+Copy code
+model = KMeans(n_clusters=2)
+English
+This creates a K-Means clustering model.
+n_clusters = 2 means the algorithm will divide data into 2 groups.
+Marathi
+ही ओळ K-Means clustering model तयार करते.
+n_clusters = 2 म्हणजे data 2 groups मध्ये divide होईल.
+4️⃣ Train Model
+Python
+Copy code
+model.fit(X)
+English
+This step trains the model using the dataset.
+The algorithm finds patterns and groups in the data.
+Marathi
+या step मध्ये model training होते.
+Algorithm data मधील patterns आणि groups शोधतो.
+5️⃣ Predict Cluster
+Python
+Copy code
+labels = model.predict(X)
+English
+This line predicts which cluster each data point belongs to.
+Example output:
+Copy code
+
+[0 0 0 1 1 1]
+Meaning:
+Cluster 0 → Young customers
+Cluster 1 → Rich customers
+Marathi
+ही ओळ प्रत्येक data point कोणत्या cluster मध्ये येतो ते सांगते.
+उदाहरण output:
+Copy code
+
+[0 0 0 1 1 1]
+म्हणजे:
+Cluster 0 → कमी salary असलेले customers
+Cluster 1 → जास्त salary असलेले customers
+6️⃣ Print Clusters
+Python
+Copy code
+print("Clusters:", labels)
+English
+This prints the cluster number for each data point.
+Marathi
+ही ओळ प्रत्येक data point चा cluster number print करते.
+7️⃣ Visualization
+Python
+Copy code
+plt.scatter(X[:,0], X[:,1], c=labels)
+plt.xlabel("Age")
+plt.ylabel("Salary")
+plt.title("Customer Clustering")
+plt.show()
+English
+This creates a graph showing clusters.
+X-axis → Age
+Y-axis → Salary
+Different colors represent different clusters.
+Marathi
+हा code clusters चा graph दाखवतो.
+X-axis → Age
+Y-axis → Salary
+वेगवेगळे रंग म्हणजे वेगवेगळे clusters.
+Supervised vs Unsupervised Code Flow
+Supervised Learning (your code)
+Copy code
+
+1 Import libraries
+2 Create dataset
+3 Train-test split
+4 Create model
+5 Train model
+6 Predict output
+7 Check accuracy
+Unsupervised Learning
+Copy code
+
+1 Import libraries
+2 Create dataset
+3 Create clustering model
+4 Train model
+5 Predict cluster
+6 Visualize clusters
+Short Marathi Summary
+Supervised Learning
+डेटा मध्ये input + output labels असतात.
+Unsupervised Learning
+डेटा मध्ये labels नसतात, model स्वतः groups किंवा patterns शोधतो.

@@ -1,0 +1,433 @@
+Statistics is one of the most important mathematics topics for Machine Learning.
+It helps to analyze data, understand patterns, and make predictions. I will explain concepts + examples + Python implementation code in English + Marathi.
+1️⃣ What is Statistics?
+English
+Statistics is the science of collecting, analyzing, interpreting, and presenting data.
+In Machine Learning, statistics helps to:
+Understand datasets
+Find patterns in data
+Make predictions
+Marathi
+Statistics (सांख्यिकी) म्हणजे data गोळा करणे, त्याचे analysis करणे आणि त्यातून निष्कर्ष काढणे.
+Machine Learning मध्ये statistics वापरून:
+dataset समजतो
+patterns शोधता येतात
+predictions करता येतात
+2️⃣ Types of Statistics
+1. Descriptive Statistics
+2. Inferential Statistics
+English
+Type
+Meaning
+Descriptive
+Summarizes data
+Inferential
+Makes predictions
+Marathi
+प्रकार
+अर्थ
+Descriptive
+Data summary
+Inferential
+Prediction करणे
+3️⃣ Mean (Average)
+English
+Mean is the average of all values.
+Formula:
+Copy code
+
+Mean = Sum of values / Total values
+Example:
+Copy code
+
+Data = [10,20,30,40]
+
+Mean = (10+20+30+40)/4
+     = 25
+Marathi
+Mean म्हणजे सर्व values चा average.
+Formula:
+Copy code
+
+Mean = values ची बेरीज / values ची संख्या
+Example:
+Copy code
+
+Data = [10,20,30,40]
+
+Mean = 25
+Python Implementation
+Python
+Copy code
+import numpy as np
+
+data = [10,20,30,40]
+
+mean = np.mean(data)
+
+print("Mean:",mean)
+4️⃣ Median
+English
+Median is the middle value in sorted data.
+Example:
+Copy code
+
+Data = [10,20,30,40,50]
+
+Median = 30
+Marathi
+Median म्हणजे sorted data मधील मधली value.
+Example:
+Copy code
+
+Median = 30
+Python Code
+Python
+Copy code
+import numpy as np
+
+data = [10,20,30,40,50]
+
+median = np.median(data)
+
+print("Median:",median)
+5️⃣ Mode
+English
+Mode is the most frequent value in dataset.
+Example:
+Copy code
+
+Data = [1,2,2,3,4]
+
+Mode = 2
+Marathi
+Mode म्हणजे dataset मध्ये सर्वात जास्त वेळा येणारी value.
+Example:
+Copy code
+
+Mode = 2
+Python Code
+Python
+Copy code
+from scipy import stats
+
+data = [1,2,2,3,4]
+
+mode = stats.mode(data)
+
+print("Mode:",mode)
+6️⃣ Variance
+English
+Variance measures how far data values are spread from the mean.
+Small variance → data close to mean
+Large variance → data widely spread
+Marathi
+Variance म्हणजे data mean पासून किती दूर आहे ते मोजणे.
+small variance → data जवळ आहे
+large variance → data जास्त spread आहे
+Python Code
+Python
+Copy code
+import numpy as np
+
+data = [10,20,30,40]
+
+variance = np.var(data)
+
+print("Variance:",variance)
+7️⃣ Standard Deviation
+English
+Standard deviation measures spread of data around the mean.
+Low SD → data close to mean
+High SD → data spread out
+Marathi
+Standard deviation म्हणजे data mean पासून किती spread आहे ते मोजणे.
+low SD → data जवळ आहे
+high SD → data जास्त spread आहे
+Python Code
+Python
+Copy code
+import numpy as np
+
+data = [10,20,30,40]
+
+std = np.std(data)
+
+print("Standard Deviation:",std)
+8️⃣ Correlation
+English
+Correlation measures relationship between two variables.
+Example:
+Height ↑ → Weight ↑
+Marathi
+Correlation म्हणजे दोन variables मधील संबंध.
+Example:
+Height वाढली → Weight वाढतो
+Python Code
+Python
+Copy code
+import numpy as np
+
+x = [1,2,3,4]
+y = [2,4,6,8]
+
+correlation = np.corrcoef(x,y)
+
+print("Correlation:\n",correlation)
+9️⃣ Statistics in Machine Learning
+English
+Statistics is used in:
+Data analysis
+Feature selection
+Model evaluation
+Data distribution analysis
+Marathi
+Statistics खालील ML tasks मध्ये वापरले जाते:
+Data analysis
+Feature selection
+Model evaluation
+Data distribution
+🔟 Example: Statistics on Dataset
+Python
+Copy code
+import numpy as np
+
+data = [10,20,30,40,50]
+
+print("Mean:",np.mean(data))
+print("Median:",np.median(data))
+print("Variance:",np.var(data))
+print("Standard Deviation:",np.std(data))
+Example Output
+Copy code
+
+Mean: 30
+Median: 30
+Variance: 200
+Standard Deviation: 14.14
+Real-Life Examples in Machine Learning
+English
+Statistics is used in:
+1️⃣ Data preprocessing
+2️⃣ Feature scaling
+3️⃣ Model evaluation
+4️⃣ Data visualization
+5️⃣ Prediction analysis
+Marathi
+Statistics वापरले जाते:
+1️⃣ Data analysis
+2️⃣ Feature selection
+3️⃣ Model evaluation
+4️⃣ Pattern detection
+5️⃣ Prediction
+📌 Short Marathi Summary
+Statistics म्हणजे data analyze करून त्यातून pattern आणि information मिळवणे.
+Important concepts:
+Mean
+Median
+Mode
+Variance
+Standard deviation
+Correlation
+हे concepts Machine Learning models तयार करण्यासाठी खूप महत्वाचे आहेत.
+✅ Now you have learned 4 important mathematics topics for ML:
+1️⃣ Linear Algebra
+2️⃣ Probability
+3️⃣ Statistics
+4️⃣ Calculus
+
+
+___________________________________________________________________________________________________________________________
+
+
+Statistics Example Code (Used in Machine Learning)
+Python
+Copy code
+import numpy as np
+
+# Example dataset
+data = [10, 20, 20, 30, 40, 50]
+
+# Mean (Average)
+mean_value = np.mean(data)
+
+# Median (Middle value)
+median_value = np.median(data)
+
+# Variance (Data spread)
+variance_value = np.var(data)
+
+# Standard Deviation
+std_value = np.std(data)
+
+print("Mean:", mean_value)
+print("Median:", median_value)
+print("Variance:", variance_value)
+print("Standard Deviation:", std_value)
+Line-by-Line Explanation (English + Marathi)
+1️⃣ Import Library
+Python
+Copy code
+import numpy as np
+English
+This line imports the NumPy library which is used for mathematical and statistical calculations.
+Marathi
+ही ओळ NumPy library import करते.
+NumPy math calculations आणि statistics operations करण्यासाठी वापरली जाते.
+2️⃣ Comment Line
+Python
+Copy code
+# Example dataset
+English
+This is a comment explaining that the next line contains a dataset.
+Python does not execute comments.
+Marathi
+ही comment line आहे जी सांगते की पुढे dataset आहे.
+Python comments execute करत नाही.
+3️⃣ Create Dataset
+Python
+Copy code
+data = [10, 20, 20, 30, 40, 50]
+English
+This line creates a dataset (list of numbers).
+Example dataset:
+Copy code
+
+10, 20, 20, 30, 40, 50
+This data can represent things like:
+student marks
+sales data
+machine learning features
+Marathi
+ही ओळ dataset तयार करते.
+Dataset:
+Copy code
+
+10, 20, 20, 30, 40, 50
+हा data खालील गोष्टी दर्शवू शकतो:
+student marks
+sales data
+ML features
+4️⃣ Mean (Average)
+Python
+Copy code
+mean_value = np.mean(data)
+English
+This calculates the mean (average) of the dataset.
+Formula:
+Copy code
+
+Mean = Sum of values / Total values
+Example:
+Copy code
+
+Mean = (10+20+20+30+40+50)/6
+Mean = 28.33
+Marathi
+ही ओळ dataset चा mean (average) काढते.
+Formula:
+Copy code
+
+Mean = values ची बेरीज / values ची संख्या
+उदाहरण:
+Copy code
+
+Mean = 28.33
+5️⃣ Median (Middle Value)
+Python
+Copy code
+median_value = np.median(data)
+English
+This finds the median, which is the middle value of sorted data.
+Sorted data:
+Copy code
+
+10, 20, 20, 30, 40, 50
+Median:
+Copy code
+
+(20 + 30) / 2 = 25
+Marathi
+ही ओळ dataset चा median (मधली value) काढते.
+Sorted data:
+Copy code
+
+10, 20, 20, 30, 40, 50
+Median:
+Copy code
+
+25
+6️⃣ Variance
+Python
+Copy code
+variance_value = np.var(data)
+English
+Variance measures how far the data values are from the mean.
+Small variance → data close to mean
+Large variance → data spread out
+Marathi
+Variance म्हणजे data mean पासून किती दूर आहे ते मोजणे.
+small variance → data जवळ आहे
+large variance → data जास्त spread आहे
+7️⃣ Standard Deviation
+Python
+Copy code
+std_value = np.std(data)
+English
+Standard deviation measures spread of data around the mean.
+It is the square root of variance.
+Marathi
+Standard deviation म्हणजे data mean पासून किती spread आहे ते मोजणे.
+हे variance चे square root असते.
+8️⃣ Print Mean
+Python
+Copy code
+print("Mean:", mean_value)
+English
+This prints the mean value.
+Marathi
+ही ओळ mean value print करते.
+9️⃣ Print Median
+Python
+Copy code
+print("Median:", median_value)
+English
+This prints the median value.
+Marathi
+ही ओळ median value print करते.
+🔟 Print Variance
+Python
+Copy code
+print("Variance:", variance_value)
+English
+This prints the variance of the dataset.
+Marathi
+ही ओळ variance print करते.
+1️⃣1️⃣ Print Standard Deviation
+Python
+Copy code
+print("Standard Deviation:", std_value)
+English
+This prints the standard deviation.
+Marathi
+ही ओळ standard deviation print करते.
+Example Output
+Copy code
+
+Mean: 28.33
+Median: 25
+Variance: 180.55
+Standard Deviation: 13.43
+Why Statistics is Important in Machine Learning
+English
+Statistics helps in:
+Data analysis
+Feature selection
+Model evaluation
+Data distribution understanding
+Marathi
+Statistics खालील ML tasks मध्ये वापरले जाते:
+Data analysis
+Feature selection
+Model evaluation
+Pattern detection

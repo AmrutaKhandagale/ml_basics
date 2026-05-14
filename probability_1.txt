@@ -1,0 +1,703 @@
+Probability is a very important mathematics topic for Machine Learning because ML models often work with uncertainty, predictions, and chances. I’ll explain it step-by-step with examples + Python implementation
+1️⃣ What is Probability?
+
+Probability measures the chance that an event will happen.
+Probability values are between:
+Copy code
+
+0 ≤ Probability ≤ 1
+0 → Impossible event
+1 → Certain event
+Example:
+Probability of getting Head when tossing a fair coin = 0.5
+Marathi
+Probability (संभाव्यता) म्हणजे एखादी घटना होण्याची शक्यता मोजणे.
+Probability ची value:
+Copy code
+
+0 ते 1 दरम्यान असते
+0 → घटना होणार नाही
+1 → घटना नक्की होईल
+उदाहरण:
+Coin toss मध्ये Head येण्याची probability = 0.5
+2️⃣ Formula of Probability
+English
+Copy code
+
+Probability = Favorable outcomes / Total outcomes
+Example:
+If a dice has 6 sides and we want probability of 3:
+Copy code
+
+P(3) = 1 / 6
+Marathi
+Probability formula:
+Copy code
+
+Probability = Favorable outcomes / Total outcomes
+उदाहरण:
+Dice मध्ये 6 numbers असतात.
+Copy code
+
+P(3) = 1 / 6
+3️⃣ Types of Probability
+Type
+Example
+Theoretical probability
+Dice, coin
+Experimental probability
+Real experiment
+Conditional probability
+Dependent events
+Marathi
+Probability चे प्रकार:
+Theoretical probability
+Experimental probability
+Conditional probability
+4️⃣ Example 1 – Coin Toss
+English
+Coin has two outcomes:
+Copy code
+
+Head
+Tail
+Probability:
+Copy code
+
+P(Head) = 1/2
+P(Tail) = 1/2
+Marathi
+Coin toss मध्ये दोन परिणाम असतात:
+Copy code
+
+Head
+Tail
+Probability:
+Copy code
+
+Head = 1/2
+Tail = 1/2
+Python Implementation – Coin Toss Simulation
+Python
+Copy code
+import random
+
+coin = ["Head","Tail"]
+
+result = random.choice(coin)
+
+print("Coin Result:",result)
+English
+This code randomly selects Head or Tail.
+Marathi
+हा code random coin toss simulate करतो.
+5️⃣ Example 2 – Dice Probability
+English
+Dice outcomes:
+Copy code
+
+1,2,3,4,5,6
+Probability of getting even number:
+Copy code
+
+Even numbers = 2,4,6
+Total outcomes = 6
+
+P(Even) = 3/6 = 0.5
+Marathi
+Dice numbers:
+Copy code
+
+1,2,3,4,5,6
+Even number probability:
+Copy code
+
+2,4,6
+
+P(Even) = 3/6 = 0.5
+Python Implementation – Dice Simulation
+Python
+Copy code
+import random
+
+dice = random.randint(1,6)
+
+print("Dice number:",dice)
+English
+This code generates a random dice number between 1 and 6.
+Marathi
+हा code 1 ते 6 मधील random dice number generate करतो.
+6️⃣ Conditional Probability
+English
+Conditional probability means probability of event A given event B.
+Formula:
+Copy code
+
+P(A|B) = P(A ∩ B) / P(B)
+Example:
+Probability that a person buys a product given that they clicked the ad.
+Marathi
+Conditional probability म्हणजे event B झाल्यावर event A होण्याची शक्यता.
+Formula:
+Copy code
+
+P(A|B) = P(A ∩ B) / P(B)
+उदाहरण:
+Ad click केल्यावर product buy करण्याची probability.
+Python Implementation Example
+Python
+Copy code
+import numpy as np
+
+data = np.array([1,1,1,0,1,0,1,0])
+
+probability = np.mean(data)
+
+print("Probability:",probability)
+English
+This calculates probability from dataset.
+Marathi
+हा code dataset मधून probability calculate करतो.
+7️⃣ Probability Distribution
+English
+A probability distribution shows how probabilities are distributed over outcomes.
+Types:
+Normal Distribution
+Bernoulli Distribution
+Binomial Distribution
+Poisson Distribution
+Marathi
+Probability distribution म्हणजे probabilities कशा प्रकारे outcomes वर distribute होतात.
+प्रकार:
+Normal distribution
+Bernoulli distribution
+Binomial distribution
+Poisson distribution
+8️⃣ Bernoulli Distribution Example
+Used when only two outcomes exist.
+Example:
+Copy code
+
+Success / Failure
+Spam / Not Spam
+Python Implementation
+Python
+Copy code
+from scipy.stats import bernoulli
+
+data = bernoulli.rvs(size=10,p=0.5)
+
+print(data)
+English
+Generates random Bernoulli outcomes.
+Marathi
+हा code Bernoulli distribution चे random outcomes generate करतो.
+9️⃣ Normal Distribution
+English
+Most ML data follows Normal Distribution (Bell Curve).
+Example:
+Student marks
+Height
+Weight
+Marathi
+Machine Learning मध्ये बहुतेक data normal distribution follow करतो.
+उदाहरण:
+student marks
+height
+weight
+Python Implementation
+Python
+Copy code
+import numpy as np
+
+data = np.random.normal(0,1,100)
+
+print(data)
+English
+Generates 100 random values from normal distribution.
+Marathi
+हा code normal distribution मधून 100 random values generate करतो.
+🔟 Why Probability is Used in Machine Learning
+English
+Probability is used in:
+Naive Bayes algorithm
+Spam detection
+Recommendation systems
+Risk prediction
+Classification models
+Marathi
+Probability खालील ML models मध्ये वापरले जाते:
+Naive Bayes
+Spam detection
+Recommendation systems
+Risk prediction
+Classification models
+1️⃣1️⃣ Machine Learning Example (Naive Bayes)
+Python
+Copy code
+from sklearn.naive_bayes import GaussianNB
+
+X = [[1,20],[2,21],[3,22],[4,23]]
+y = [0,0,1,1]
+
+model = GaussianNB()
+
+model.fit(X,y)
+
+prediction = model.predict([[2,21]])
+
+print("Prediction:",prediction)
+English
+This uses probability-based ML algorithm (Naive Bayes).
+Marathi
+हा code probability based ML algorithm (Naive Bayes) वापरतो.
+1️⃣2️⃣ Real-Life Examples of Probability in ML
+1️⃣ Email spam filtering
+2️⃣ Weather prediction
+3️⃣ Disease prediction
+4️⃣ Stock market prediction
+5️⃣ Face recognition
+Marathi
+Probability खालील applications मध्ये वापरले जाते:
+1️⃣ Spam detection
+2️⃣ Weather prediction
+3️⃣ Disease prediction
+4️⃣ Stock prediction
+5️⃣ Face recognition
+📌 Short Marathi Summary
+Probability म्हणजे एखादी घटना होण्याची शक्यता मोजणे.
+Machine Learning मध्ये probability वापरून prediction models तयार केले जातात.
+उदाहरणे:
+Coin toss
+Dice roll
+Spam detection
+Naive Bayes algorithm
+
+Below are complete exam-ready notes for Probability in Machine Learning with English explanation + Marathi meaning. I organized it step-by-step so it is easy for study, viva, and ML understanding.
+1. What is Probability?
+English:
+Probability is a branch of mathematics that measures the likelihood or chance of an event occurring.
+The value of probability lies between 0 and 1.
+0 → Impossible event
+1 → Certain event
+0 to 1 → Possible event
+Formula
+Example
+Dice throw → Probability of getting 3
+Marathi:
+Probability म्हणजे एखादी घटना घडण्याची शक्यता मोजण्याची पद्धत.
+उदा.
+डाइस टाकल्यावर 3 येण्याची शक्यता = 1/6
+2. Sample Space
+English:
+Sample Space is the set of all possible outcomes of a random experiment.
+Example
+Dice experiment
+S = {1,2,3,4,5,6}
+Coin toss
+S = {Head, Tail}
+Marathi:
+Sample Space म्हणजे एखाद्या experiment चे सर्व possible outcomes चा संच.
+उदा.
+Coin Toss
+S = {Head, Tail}
+Dice
+S = {1,2,3,4,5,6}
+3. Event in Probability
+English:
+An event is a subset of the sample space.
+Example
+Dice experiment
+Sample space
+S = {1,2,3,4,5,6}
+Event A = Getting even number
+A = {2,4,6}
+Marathi:
+Event म्हणजे sample space मधील काही outcomes चा group.
+उदा.
+S = {1,2,3,4,5,6}
+Even number event
+A = {2,4,6}
+Types of Events
+1. Simple Event
+English:
+Event with one outcome
+Example
+Getting 3 in dice
+Marathi:
+फक्त एक outcome असलेला event
+2. Compound Event
+English:
+Event with more than one outcome
+Example
+Even number in dice → {2,4,6}
+Marathi:
+एकापेक्षा जास्त outcomes असलेला event
+3. Impossible Event
+English:
+Event that cannot happen
+Example
+Dice result = 7
+Marathi:
+कधीच घडू न शकणारी घटना
+4. Certain Event
+English:
+Event that always occurs
+Example
+Dice number between 1-6
+Marathi:
+नेहमी घडणारी घटना
+4. Types of Probability
+1. Theoretical Probability
+English:
+Calculated using mathematical formula before experiment.
+Example
+Probability of head in coin toss
+P(Head) = 1/2
+Marathi:
+Experiment करण्यापूर्वी गणिती सूत्र वापरून काढलेली probability
+2. Experimental Probability
+English:
+Calculated after performing experiment many times.
+Example
+Coin tossed 10 times
+Head = 6
+P(Head) = 6/10
+Marathi:
+Experiment करून मिळालेल्या results वर आधारित probability
+3. Conditional Probability
+English:
+Probability of an event given another event has already occurred.
+Formula
+Example
+Probability of rain given clouds
+Marathi:
+एक घटना घडल्यानंतर दुसऱ्या घटनेची probability.
+5. Probability Functions
+Probability functions describe how probabilities are assigned to random variables.
+1. Probability Mass Function (PMF)
+English:
+Used for discrete random variables.
+Example
+Dice probability distribution.
+Marathi:
+Discrete variables साठी वापरली जाणारी function.
+2. Probability Density Function (PDF)
+English:
+Used for continuous random variables.
+Example
+Height, weight distribution.
+Marathi:
+Continuous variables साठी probability density function वापरतात.
+3. Cumulative Distribution Function (CDF)
+English:
+Shows probability that a variable takes value less than or equal to x.
+Marathi:
+Variable ची value x पेक्षा कमी किंवा equal असण्याची probability दाखवते.
+6. Random Variable
+English:
+A Random Variable is a numerical variable whose value depends on random experiment outcomes.
+Example
+Coin toss
+Head = 1
+Tail = 0
+Marathi:
+Random experiment च्या result वर अवलंबून असणारा numerical variable म्हणजे random variable.
+Types of Random Variables
+1. Discrete Random Variable
+English:
+Takes countable values.
+Examples
+Dice numbers
+Number of students
+Number of cars
+Values
+{1,2,3,4,5,6}
+Marathi:
+मोजता येणाऱ्या values असलेला variable.
+2. Continuous Random Variable
+English:
+Takes infinite values within a range.
+Examples
+Temperature
+Height
+Weight
+Time
+Example values
+30.1
+30.12
+30.123
+Marathi:
+Range मधील infinite decimal values घेणारा variable.
+Python Example (Random Variable)
+Python
+Copy code
+import random
+
+dice = random.randint(1,6)
+
+print("Dice value:", dice)
+Explanation
+import random → random values generate करण्यासाठी library
+randint(1,6) → 1 ते 6 मधील random number
+print() → result दाखवतो
+7. Advantages of Probability in Machine Learning
+English
+Helps handle uncertainty in data
+Used in prediction models
+Important for statistical algorithms
+Helps analyze real-world data
+Used in algorithms like
+Naive Bayes
+Logistic Regression
+Bayesian Networks
+Marathi
+Probability चे फायदे:
+अनिश्चित डेटा समजायला मदत
+Prediction models तयार करता येतात
+Statistical analysis सोपे होते
+Real-world problems solve होतात
+8. Disadvantages of Probability
+English
+Requires large datasets
+Assumptions may not always be correct
+Complex calculations sometimes
+Real-world randomness may differ from theory
+Marathi
+Probability चे तोटे:
+मोठा डेटा लागतो
+काही assumptions चुकीचे असू शकतात
+गणित थोडे complex असते
+Real world results theory सारखे नसतात
+9. Real Life Examples (Live Examples)
+Example
+Probability Use
+Weather Prediction
+Rain probability
+Stock Market
+Price movement probability
+Medical Diagnosis
+Disease probability
+Spam Email Detection
+Probability of spam
+Marathi
+उदाहरण
+उपयोग
+हवामान अंदाज
+पाऊस पडण्याची शक्यता
+शेअर मार्केट
+किंमत वाढण्याची शक्यता
+वैद्यकीय तपासणी
+आजाराची शक्यता
+Spam email
+Spam probability
+10. Use of Probability in Machine Learning
+Probability is used in:
+Naive Bayes Algorithm
+Bayesian Networks
+Hidden Markov Models
+Gaussian Distribution
+Logistic Regression
+Example
+Spam detection uses probability of words appearing in spam emails.
+Short Summary (Exam Ready)
+English
+Probability measures the likelihood of an event.
+Important concepts include:
+Sample Space
+Events
+Probability Types
+Random Variables
+Probability Functions
+Random variables are of two types:
+Discrete
+Continuous
+Probability is widely used in Machine Learning for prediction and decision making.
+Marathi Summary
+Probability म्हणजे एखादी घटना घडण्याची शक्यता.
+महत्त्वाचे concepts:
+Sample Space
+Events
+Random Variables
+Probability Functions
+Random variables चे दोन प्रकार:
+Discrete
+Continuous
+Machine Learning मध्ये probability prediction आणि decision making साठी वापरली जाते.
+
+___________________________________________________________________________________________________________________________
+
+
+Probability Example Code (Used in Machine Learning)
+Python
+Copy code
+import numpy as np
+
+# Example dataset (1 = Success, 0 = Failure)
+data = np.array([1,0,1,1,0,1,1,0,1,1])
+
+# Total observations
+total = len(data)
+
+# Number of successes
+success = np.sum(data)
+
+# Calculate probability
+probability = success / total
+
+print("Total Observations:", total)
+print("Successful Events:", success)
+print("Probability of Success:", probability)
+Line-by-Line Explanation (English + Marathi)
+1️⃣ Import Library
+Python
+Copy code
+import numpy as np
+English
+This line imports the NumPy library, which is used for mathematical and numerical calculations in Machine Learning.
+Marathi
+ही ओळ NumPy library import करते.
+NumPy mathematical calculations आणि data processing साठी वापरली जाते.
+2️⃣ Comment Line
+Python
+Copy code
+# Example dataset (1 = Success, 0 = Failure)
+English
+This is a comment line explaining the dataset.
+1 → Success
+0 → Failure
+Python does not execute comments.
+Marathi
+ही comment line आहे जी dataset समजावते.
+1 → Success
+0 → Failure
+Python comments execute करत नाही.
+3️⃣ Create Dataset
+Python
+Copy code
+data = np.array([1,0,1,1,0,1,1,0,1,1])
+English
+This line creates a dataset using NumPy array.
+Example data:
+Copy code
+
+[1,0,1,1,0,1,1,0,1,1]
+Each value represents an event:
+1 → Success
+0 → Failure
+Marathi
+ही ओळ NumPy array वापरून dataset तयार करते.
+Dataset:
+Copy code
+
+[1,0,1,1,0,1,1,0,1,1]
+प्रत्येक value म्हणजे एक event:
+1 → Success
+0 → Failure
+4️⃣ Total Observations
+Python
+Copy code
+total = len(data)
+English
+len() counts the total number of observations in the dataset.
+Example:
+Copy code
+
+Total = 10
+Marathi
+len() function dataset मधील एकूण observations मोजते.
+उदाहरण:
+Copy code
+
+Total = 10
+5️⃣ Number of Successes
+Python
+Copy code
+success = np.sum(data)
+English
+This line counts how many successful events occurred.
+Example:
+Copy code
+
+[1,0,1,1,0,1,1,0,1,1]
+
+Success = 7
+Marathi
+ही ओळ किती success झाले ते मोजते.
+उदाहरण:
+Copy code
+
+[1,0,1,1,0,1,1,0,1,1]
+
+Success = 7
+6️⃣ Probability Calculation
+Python
+Copy code
+probability = success / total
+English
+This calculates the probability of success.
+Formula:
+Copy code
+
+Probability = Success / Total
+Example:
+Copy code
+
+Probability = 7 / 10
+           = 0.7
+Marathi
+ही ओळ success ची probability काढते.
+Formula:
+Copy code
+
+Probability = Success / Total
+उदाहरण:
+Copy code
+
+Probability = 7 / 10
+           = 0.7
+7️⃣ Print Total Observations
+Python
+Copy code
+print("Total Observations:", total)
+English
+This prints the total number of events in the dataset.
+Marathi
+ही ओळ dataset मधील एकूण events print करते.
+8️⃣ Print Successful Events
+Python
+Copy code
+print("Successful Events:", success)
+English
+This prints the number of successful events.
+Marathi
+ही ओळ success events किती आहेत ते print करते.
+9️⃣ Print Probability
+Python
+Copy code
+print("Probability of Success:", probability)
+English
+This prints the final probability value.
+Marathi
+ही ओळ final probability value print करते.
+Example Output
+Copy code
+
+Total Observations: 10
+Successful Events: 7
+Probability of Success: 0.7
+Why Probability is Important in Machine Learning
+English
+Probability is used in:
+Naive Bayes algorithm
+Spam detection
+Fraud detection
+Medical diagnosis
+Risk prediction
+Marathi
+Probability खालील Machine Learning models मध्ये वापरले जाते:
+Naive Bayes
+Spam detection
+Fraud detection
+Medical prediction
+Risk prediction
